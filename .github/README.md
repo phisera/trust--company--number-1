@@ -96,7 +96,7 @@ This overwrites the web build in `export/web/`.
 ## Credits
 
 - **Soph:** code, development, level design, prototyping, story, sound design, sound effects, testing
-- **Chloe:** art, sprites and animation, intro animation, game page art, music, voiceover, research
+- **Chole:** art, sprites and animation, intro animation, game page art, music, voiceover, research
 
 ### Third-party components
 
