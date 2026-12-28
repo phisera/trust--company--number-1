@@ -4,7 +4,7 @@ A 2D deduction puzzle game built with Godot 4.4, made by Mudpond Games for [Brac
 
 **[Play now in your browser on itch.io](https://mudpondgames.itch.io/trust-company-no-1)**
 
-![Trust (Company) No. 1 cover art](/cover_630x500.png)
+![Trust (Company) No. 1 cover art](/assets/misc/cover_630x500.png)
 
 You are a literal trust fund baby. Your late grandfather has left you a portfolio of profitable companies, a pile of money, and a few embezzlers hidden among the staff. Read the quarterly statements, work out who is stealing, and move every culprit into Company #1, where Grandpapi's portrait can keep an eye on them.
 
@@ -55,7 +55,7 @@ cd trust--company--number-1
 The repository includes an exported web build. Serve it over HTTP, since browsers will not load it correctly from a `file://` path:
 
 ```bash
-python3 -m http.server 8000
+python3 -m http.server 8000 --directory export/web
 ```
 
 Then open <http://localhost:8000>.
@@ -73,25 +73,25 @@ The project enables the Godot Super-Wakatime time-tracking plugin, which is not 
 A Web preset named `gamejam` is defined in `export_presets.cfg`. Install the matching export templates, then use **Project > Export**, or run this with Godot on your `PATH`:
 
 ```bash
-godot --headless --export-release "gamejam" index.html
+godot --headless --export-release "gamejam" export/web/index.html
 ```
 
-This overwrites the web build in the repository root.
+This overwrites the web build in `export/web/`.
 
 ## Project structure
 
 | Path | Contents |
 | --- | --- |
-| `levels/` | The 20 level scenes |
-| `assets/` | Art, fonts, music, and sound effects |
-| `voice/` | Voice clips for the tutorial |
+| `scenes/` | Title, intro, level selection, and dialogue box scenes |
+| `scenes/levels/` | The 20 level scenes |
+| `scripts/game/` | Core rules: `game.gd` (accounting, win/lose), `employee.gd` (dragging, seating), `room.gd` (seat limits) |
+| `scripts/screens/` | Title, intro, and level selection logic |
+| `scripts/ui/` | Buttons, popups, help, credits, and the dialogue box |
+| `scripts/autoload/` | Global scripts for music and tutorial state |
+| `dialogue/` | Tutorial script |
+| `assets/` | Art, video, fonts, music, sound effects, and voice clips |
 | `addons/` | Third-party Godot plugins |
-| `game.gd` | Quarter accounting, statements, and win/lose conditions |
-| `employee.gd` | Employee dragging, seating, and animation |
-| `room.gd` | Company names and seat limits |
-| `tutorial.dialogue`, `tutorial_state.gd` | Tutorial script and its in-game triggers |
-| `balloon.gd`, `balloon.tscn` | Dialogue box, portraits, and voice playback |
-| `index.*` | Exported web build |
+| `export/web/` | Exported web build |
 
 ## Credits
 
@@ -102,7 +102,7 @@ This overwrites the web build in the repository root.
 
 - [Dialogue Manager](https://github.com/nathanhoad/godot_dialogue_manager) by Nathan Hoad and contributors (MIT)
 - Godot Super-Wakatime by Bartosz Budnik and Fox Ellison-Taylor (MIT)
-- Bree Serif and Schoolbell fonts; license texts are in `assets/fonts/`
+- Bree Serif and Schoolbell fonts; license texts are in `assets/ui/fonts/`
 
 ## License
 
